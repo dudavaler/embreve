@@ -148,6 +148,8 @@
     padding:1.15rem 2.6rem;
     border-radius:2px;
     cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
     transition:all 0.5s ease;
     opacity:0;
     animation:fadeUp 1.8s ease-out 1.6s forwards;
@@ -275,142 +277,8 @@
     color:rgba(247,237,225,0.25);
   }
 
-  /* ---------- MODAL ---------- */
-  .modal-overlay{
-    position:fixed;
-    inset:0;
-    z-index:100;
-    background:rgba(10,6,5,0.75);
-    backdrop-filter:blur(8px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    opacity:0;
-    visibility:hidden;
-    transition:opacity 0.5s ease, visibility 0.5s ease;
-    padding:1.5rem;
-  }
-  .modal-overlay.open{
-    opacity:1;
-    visibility:visible;
-  }
-
-  .modal{
-    width:100%;
-    max-width:420px;
-    background:linear-gradient(160deg, rgba(43,23,18,0.85), rgba(18,12,10,0.9));
-    border:1px solid var(--glass-border);
-    border-radius:4px;
-    padding:3rem 2.4rem;
-    text-align:center;
-    transform:translateY(24px) scale(0.98);
-    transition:transform 0.5s ease;
-    position:relative;
-  }
-  .modal-overlay.open .modal{
-    transform:translateY(0) scale(1);
-  }
-
-  .modal-close{
-    position:absolute;
-    top:1.2rem;
-    right:1.4rem;
-    background:none;
-    border:none;
-    color:var(--text-dim);
-    font-size:1.4rem;
-    cursor:pointer;
-    line-height:1;
-    font-family:'Jost',sans-serif;
-    font-weight:200;
-  }
-  .modal-close:hover{color:var(--text-cream);}
-
-  .modal h3{
-    font-family:'Cormorant Garamond', serif;
-    font-weight:400;
-    font-size:1.9rem;
-    margin-bottom:0.6rem;
-  }
-  .modal p.desc{
-    font-size:0.85rem;
-    color:var(--text-dim);
-    margin-bottom:2rem;
-    line-height:1.6;
-  }
-
-  .field{
-    text-align:left;
-    margin-bottom:1.3rem;
-  }
-  .field label{
-    display:block;
-    font-size:0.65rem;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    color:var(--text-dim);
-    margin-bottom:0.5rem;
-  }
-  .field input{
-    width:100%;
-    background:rgba(255,255,255,0.04);
-    border:1px solid var(--glass-border);
-    color:var(--text-cream);
-    font-family:'Jost',sans-serif;
-    font-size:0.95rem;
-    padding:0.85rem 1rem;
-    border-radius:2px;
-    outline:none;
-    transition:border-color 0.3s ease, background 0.3s ease;
-  }
-  .field input::placeholder{color:rgba(247,237,225,0.25);}
-  .field input:focus{
-    border-color:rgba(240,178,107,0.5);
-    background:rgba(255,255,255,0.06);
-  }
-
-  .modal-submit{
-    width:100%;
-    font-family:'Jost',sans-serif;
-    font-weight:500;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    font-size:0.78rem;
-    color:var(--bg-void);
-    background:linear-gradient(135deg, var(--bg-gold), var(--bg-ember));
-    border:none;
-    padding:1rem;
-    border-radius:2px;
-    cursor:pointer;
-    margin-top:0.6rem;
-    transition:box-shadow 0.4s ease, transform 0.3s ease;
-  }
-  .modal-submit:hover{
-    box-shadow:0 8px 30px rgba(240,178,107,0.3);
-    transform:translateY(-1px);
-  }
-
-  .modal-success{
-    display:none;
-  }
-  .modal-success.show{
-    display:block;
-  }
-  .modal-success p{
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    font-size:1.3rem;
-    line-height:1.6;
-    color:var(--text-cream);
-  }
-  .modal-form.hide{display:none;}
-
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
-  }
-
-  @media (max-width:600px){
-    .modal{padding:2.4rem 1.6rem;}
   }
 </style>
 </head>
@@ -428,7 +296,7 @@
     <span class="eyebrow">Um momento. Uma revelação.</span>
     <h1 id="titulo">EM BREVE</h1>
     <p class="subtitle">Uma nova experiência está tomando forma.</p>
-    <button class="btn" id="openModalBtn">Quero descobrir primeiro</button>
+    <a class="btn" id="heroBtn" href="#" target="_blank" rel="noopener">Quero descobrir primeiro</a>
     <div class="scroll-cue"></div>
   </section>
 
@@ -453,39 +321,13 @@
 
 <footer>Todos os direitos reservados</footer>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">&times;</button>
-
-    <div class="modal-form" id="modalForm">
-      <h3>Lista VIP</h3>
-      <p class="desc">Seja uma das primeiras pessoas a saber. Sem spam, apenas a revelação.</p>
-      <form id="vipForm">
-        <div class="field">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
-        </div>
-        <div class="field">
-          <label for="whatsapp">WhatsApp</label>
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
-        </div>
-        <button type="submit" class="modal-submit">Entrar na lista</button>
-      </form>
-    </div>
-
-    <div class="modal-success" id="modalSuccess">
-      <h3>Bem-vindo(a).</h3>
-      <p>Você fará parte das primeiras pessoas a descobrir o que está por vir.</p>
-    </div>
-  </div>
-</div>
-
 <script>
   // ---------- WhatsApp number ----------
   const whatsappNumber = '5551996869293';
-  const whatsappMessage = encodeURIComponent('Olá! Quero entrar na Lista VIP para descobrir primeiro.');
-  document.getElementById('finalBtn').href = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+  const whatsappMessage = encodeURIComponent('Olá! Quero descobrir primeiro o que está por vir.');
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+  document.getElementById('heroBtn').href = whatsappLink;
+  document.getElementById('finalBtn').href = whatsappLink;
 
   // ---------- Sun / sky driven by scroll ----------
   const sky = document.getElementById('sky');
@@ -543,39 +385,6 @@
 
   whispers.forEach(w => observer.observe(w));
   observer.observe(finalSection);
-
-  // ---------- Modal logic ----------
-  const modalOverlay = document.getElementById('modalOverlay');
-  const openModalBtn = document.getElementById('openModalBtn');
-  const modalClose = document.getElementById('modalClose');
-  const modalForm = document.getElementById('modalForm');
-  const modalSuccess = document.getElementById('modalSuccess');
-  const vipForm = document.getElementById('vipForm');
-
-  function openModal(){
-    modalOverlay.classList.add('open');
-    modalForm.classList.remove('hide');
-    modalSuccess.classList.remove('show');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal(){
-    modalOverlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  openModalBtn.addEventListener('click', openModal);
-  modalClose.addEventListener('click', closeModal);
-  modalOverlay.addEventListener('click', (e) => {
-    if(e.target === modalOverlay) closeModal();
-  });
-
-  vipForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    // Simula envio (sem backend). Dados ficam apenas em memória local desta sessão.
-    modalForm.classList.add('hide');
-    modalSuccess.classList.add('show');
-  });
 </script>
 
 </body>
